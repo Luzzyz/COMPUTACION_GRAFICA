@@ -1,0 +1,28 @@
+:host {
+  display: block;
+}
+
+.layout-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1rem;
+  background-color: var(--color-layout-blue);
+}
+
+.main-row {
+  display: flex;
+  min-height: 260px;
+  gap: 1rem;
+}
+
+@media (max-width: 640px) {
+  .main-row {
+    flex-direction: column;
+  }
+
+  app-sidebar,
+  app-content {
+    flex-basis: auto;
+  }
+}

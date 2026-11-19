@@ -1,0 +1,45 @@
+:host {
+  display: block;
+  width: min(100%, 360px);
+}
+
+.search-box {
+  display: flex;
+  min-height: 48px;
+  padding: 0.35rem;
+  background-color: #ffffff;
+}
+
+.search-box input {
+  width: 100%;
+  min-width: 0;
+  padding: 0.5rem 0.75rem;
+  border: 0;
+  color: #202124;
+  font: inherit;
+}
+
+.search-box input:focus-visible,
+.search-box button:focus-visible {
+  outline: 2px solid #045795;
+  outline-offset: 2px;
+}
+
+.search-box button {
+  padding: 0.5rem 0.75rem;
+  border: 0;
+  background-color: #045795;
+  color: #ffffff;
+  cursor: pointer;
+  font: inherit;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}

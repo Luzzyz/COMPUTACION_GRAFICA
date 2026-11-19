@@ -1,0 +1,23 @@
+:host {
+  display: block;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.footer-panel {
+  height: 100%;
+  min-height: 116px;
+  padding: 1rem;
+  background-color: #d3d5d7;
+  color: #202124;
+}
+
+.footer-panel h4 {
+  margin: 0 0 0.5rem;
+}
+
+.footer-panel p {
+  margin: 0;
+  color: #333333;
+  line-height: 1.4;
+}

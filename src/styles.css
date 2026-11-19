@@ -1,0 +1,79 @@
+@import url('https://fonts.googleapis.com/css2?family=Nerko+One&display=swap');
+
+:root {
+  color-scheme: light;
+  --color-heading: #ff4900;
+  --color-paragraph: #0093ff;
+  --color-link: #001bff;
+  --color-link-visited: #4caf50;
+  --color-link-hover: #ff6600;
+  --color-table-header: #000000;
+  --color-table-header-text: #ffffff;
+  --color-table-row-muted: #bec1c3;
+  --color-table-row-muted-text: #000000;
+  --color-table-row-highlight: #045795;
+  --color-table-row-highlight-text: #ffffff;
+  --color-layout-blue: #1687bd;
+  --color-layout-gray: #b8bdc2;
+  --color-layout-green: #45ad72;
+  --color-layout-yellow: #f3cf3d;
+  --font-body: Arial, sans-serif;
+  --font-decoration: 'Nerko One', cursive;
+  --size-body: 1rem;
+  --size-decorative: 12px;
+  --size-heading: 2rem;
+  --size-table-text: 1.5rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  font-family: var(--font-body);
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background-color: #f7f8fa;
+}
+
+h2 {
+  color: var(--color-heading);
+  font-size: var(--size-heading);
+}
+
+p {
+  color: var(--color-paragraph);
+  font-family: var(--font-body);
+  font-size: var(--size-body);
+}
+
+.first-paragraph {
+  color: var(--color-paragraph);
+  font-family: var(--font-body);
+  font-size: var(--size-body);
+}
+
+.nerko-paragraph {
+  color: #c500ff;
+  font-family: var(--font-decoration);
+  font-size: var(--size-decorative);
+}
+
+a {
+  color: var(--color-link);
+  font-weight: bold;
+  text-decoration: none;
+}
+
+a:visited {
+  color: var(--color-link-visited);
+}
+
+a:hover {
+  color: var(--color-link-hover);
+  text-decoration: underline;
+}

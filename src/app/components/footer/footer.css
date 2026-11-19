@@ -1,0 +1,16 @@
+:host {
+  display: block;
+}
+
+.footer-bar {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem;
+  background-color: var(--color-layout-yellow);
+}
+
+@media (max-width: 640px) {
+  .footer-bar {
+    flex-direction: column;
+  }
+}

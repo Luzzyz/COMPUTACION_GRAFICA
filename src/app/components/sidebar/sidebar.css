@@ -1,0 +1,22 @@
+:host {
+  display: block;
+  flex: 0 0 28%;
+}
+
+.sidebar-panel {
+  height: 100%;
+  min-height: 260px;
+  padding: 1.5rem;
+  background-color: var(--color-layout-gray);
+  color: #202124;
+}
+
+.sidebar-panel h3 {
+  margin-top: 0;
+}
+
+.sidebar-panel p {
+  margin-bottom: 0;
+  color: #333333;
+  line-height: 1.5;
+}
