@@ -1,0 +1,197 @@
+<p-confirmdialog />
+
+<main class="management-page">
+  <header class="management-header">
+    <h1>Gestión de usuarios</h1>
+    <p-button
+      label="Cerrar Sesión"
+      icon="pi pi-sign-out"
+      severity="secondary"
+      (onClick)="cerrarSesion()"
+    />
+  </header>
+
+  <section class="users-panel">
+    <div class="table-toolbar">
+      <h2>Usuarios</h2>
+      <p-button
+        label="Crear usuario"
+        icon="pi pi-plus"
+        (onClick)="abrirCrear()"
+      />
+    </div>
+
+    <p-table
+      [value]="usuarios"
+      [loading]="loading"
+      dataKey="identificacion"
+      [rowHover]="true"
+      [tableStyle]="{ 'min-width': '70rem' }"
+    >
+      <ng-template #header>
+        <tr>
+          <th>Identificación</th>
+          <th>Nombre</th>
+          <th>Email</th>
+          <th>Cargo</th>
+          <th>Usuario</th>
+          <th>Estado</th>
+          <th>Acciones</th>
+        </tr>
+      </ng-template>
+      <ng-template #body let-usuario>
+        <tr [class.user-inactive]="!usuario.estado">
+          <td>{{ usuario.identificacion }}</td>
+          <td>{{ usuario.nombre }} {{ usuario.apellido }}</td>
+          <td>{{ usuario.email }}</td>
+          <td>{{ usuario.cargo }}</td>
+          <td>{{ usuario.nombre_usuario }}</td>
+          <td>
+            <span class="status-badge" [class.status-inactive]="!usuario.estado">
+              {{ usuario.estado ? 'Activo' : 'Inactivo' }}
+            </span>
+          </td>
+          <td>
+            <div class="row-actions">
+              <p-button
+                label="Editar"
+                icon="pi pi-pencil"
+                severity="secondary"
+                size="small"
+                (onClick)="abrirEditar(usuario)"
+              />
+              <p-button
+                [label]="usuario.estado ? 'Desactivar' : 'Activar'"
+                [icon]="usuario.estado ? 'pi pi-ban' : 'pi pi-check'"
+                [severity]="usuario.estado ? 'warn' : 'success'"
+                size="small"
+                (onClick)="cambiarEstado(usuario)"
+              />
+              <p-button
+                label="Eliminar"
+                icon="pi pi-trash"
+                severity="danger"
+                size="small"
+                (onClick)="confirmarEliminar(usuario)"
+              />
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+      <ng-template #emptymessage>
+        <tr>
+          <td colspan="7" class="empty-message">No hay usuarios registrados.</td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </section>
+</main>
+
+<p-dialog
+  [(visible)]="dialogVisible"
+  [header]="editingUsuario ? 'Editar usuario' : 'Crear usuario'"
+  [modal]="true"
+  [style]="{ width: 'min(42rem, 95vw)' }"
+  [breakpoints]="{ '640px': '95vw' }"
+>
+  <form [formGroup]="form" (ngSubmit)="guardarUsuario()" novalidate>
+    <div class="form-grid">
+      <div class="form-field">
+        <label for="identificacion">Identificación</label>
+        <input id="identificacion" pInputText formControlName="identificacion" />
+        @if (form.controls.identificacion.touched && form.controls.identificacion.hasError('required')) {
+          <small class="field-error">La identificación es obligatoria.</small>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="nombre">Nombre</label>
+        <input id="nombre" pInputText formControlName="nombre" />
+        @if (form.controls.nombre.touched && form.controls.nombre.hasError('required')) {
+          <small class="field-error">El nombre es obligatorio.</small>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="apellido">Apellido</label>
+        <input id="apellido" pInputText formControlName="apellido" />
+        @if (form.controls.apellido.touched && form.controls.apellido.hasError('required')) {
+          <small class="field-error">El apellido es obligatorio.</small>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="email">Email</label>
+        <input id="email" type="email" pInputText formControlName="email" />
+        @if (form.controls.email.touched && form.controls.email.hasError('required')) {
+          <small class="field-error">El email es obligatorio.</small>
+        } @else if (form.controls.email.touched && form.controls.email.hasError('email')) {
+          <small class="field-error">Ingresa un email válido.</small>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="cargo">Cargo</label>
+        <p-select
+          inputId="cargo"
+          formControlName="cargo"
+          [options]="cargos"
+          optionLabel="label"
+          optionValue="value"
+          placeholder="Selecciona un cargo"
+          [fluid]="true"
+        />
+        @if (form.controls.cargo.touched && form.controls.cargo.hasError('required')) {
+          <small class="field-error">Selecciona un cargo.</small>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="telefono">Teléfono</label>
+        <input id="telefono" pInputText formControlName="telefono" />
+      </div>
+
+      <div class="form-field">
+        <label for="nombre_usuario">Nombre de usuario</label>
+        <input id="nombre_usuario" pInputText formControlName="nombre_usuario" />
+        @if (form.controls.nombre_usuario.touched && form.controls.nombre_usuario.hasError('required')) {
+          <small class="field-error">El nombre de usuario es obligatorio.</small>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="password">
+          Contraseña {{ editingUsuario ? '(opcional para cambiarla)' : '' }}
+        </label>
+        <p-password
+          inputId="password"
+          formControlName="password"
+          [feedback]="false"
+          [toggleMask]="true"
+          [fluid]="true"
+        />
+        @if (form.controls.password.touched && form.controls.password.hasError('required')) {
+          <small class="field-error">La contraseña es obligatoria.</small>
+        } @else if (form.controls.password.touched && form.controls.password.hasError('minlength')) {
+          <small class="field-error">Debe tener al menos 8 caracteres.</small>
+        }
+      </div>
+    </div>
+
+    <div class="dialog-actions">
+      <p-button
+        type="button"
+        label="Cancelar"
+        severity="secondary"
+        [outlined]="true"
+        (onClick)="dialogVisible = false"
+      />
+      <p-button
+        type="submit"
+        [label]="editingUsuario ? 'Guardar cambios' : 'Crear usuario'"
+        [loading]="saving"
+        [disabled]="saving"
+      />
+    </div>
+  </form>
+</p-dialog>

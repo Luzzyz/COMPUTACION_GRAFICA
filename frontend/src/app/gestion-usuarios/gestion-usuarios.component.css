@@ -1,0 +1,119 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: var(--p-surface-50);
+}
+
+.management-page {
+  width: min(100%, 90rem);
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.management-header,
+.table-toolbar,
+.row-actions,
+.dialog-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.management-header {
+  margin-bottom: 1.5rem;
+}
+
+.management-header h1,
+.table-toolbar h2 {
+  margin: 0;
+}
+
+.users-panel {
+  padding: 1.5rem;
+  border: 1px solid var(--p-surface-200);
+  border-radius: var(--p-border-radius);
+  background: var(--p-surface-0);
+}
+
+.table-toolbar {
+  margin-bottom: 1rem;
+}
+
+.row-actions {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+
+:host ::ng-deep tr.user-inactive > td {
+  background: var(--p-surface-100);
+  color: var(--p-surface-600);
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  background: var(--p-green-100);
+  color: var(--p-green-800);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.status-badge.status-inactive {
+  background: var(--p-red-100);
+  color: var(--p-red-700);
+}
+
+.empty-message {
+  padding: 2rem;
+  color: var(--p-surface-600);
+  text-align: center;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.form-field {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+}
+
+.form-field label {
+  font-weight: 600;
+}
+
+.form-field input {
+  width: 100%;
+}
+
+.field-error {
+  color: var(--p-red-500);
+}
+
+.dialog-actions {
+  justify-content: flex-end;
+  margin-top: 1.5rem;
+}
+
+@media (max-width: 640px) {
+  .management-page {
+    padding: 1rem;
+  }
+
+  .users-panel {
+    padding: 1rem;
+  }
+
+  .management-header {
+    align-items: flex-start;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
